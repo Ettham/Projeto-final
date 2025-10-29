@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logs</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+
+<body>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Horas Trabalhadas</th>
+            </tr>
+        </thead>
+        <tbody>
+
+        </tbody>
+    </table>
+    <script>
+        const url = 'http://localhost:3000/logs/horas_trabalhadas/:id';
+
+        const TabelaCorpo = document.querySelector('tbody');
+
+        async function buscarLogs() {
+            try {
+                const response = await fetch(url);
+                if (!response.ok) {
+                    throw new Error(`Erro na requisição: ${response.status}`);
+                }
+                const logs = await response.json();
+
+                TabelaCorpo.innerHTML = '';
+
+                logs.forEach(lgs => {
+                    const linha = document.createElement('tr');
+                    linha.innerHTML = `
+                        <td>${lgs.horas_trabalhadas}</td>
+                    `;
+                    TabelaCorpo.appendChild(linha);
+                });
+
+            } catch (error) {
+                console.log('Falha ao buscar os logs:', error);
+                TabelaCorpo.innerHTML = `<tr><td colspan="5">Erro ao carregar os dados.</td></tr>`;
+            }
+        }
+        buscarLogs()
+</script>
+</body>
+
+</html>

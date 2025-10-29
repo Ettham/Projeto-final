@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>registrar</title>
+
+    <link rel="stylesheet" href="../style/usuarios.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.8/css/bootstrap.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.8/js/bootstrap.bundle.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+</head>
+<body>
+
+    <div class="container">
+        <form id="frmUsuarios">
+            <h3>registrar</h3>
+
+            <div class="mb-3">
+              <label for="nome" class="form-label">nome</label>
+              <input type="text" class="form-control" id="nome" required />
+            </div>
+            <div class="mb-3">
+              <label for="idade" class="form-label">idade</label>
+              <input type="number" class="form-control" id="idade" required />
+            </div>
+            <div class="mb-3">
+              <label for="email" class="form-label">E-mail</label>
+              <input type="email" class="form-control" id="email" required />
+            </div>
+            <div class="mb-3">
+              <label for="senha" class="form-label">Senha</label>
+              <input type="password" class="form-control" id="senha" required />
+            </div>
+
+            <button type="submit" class="btn btn-primary">Enviar</button>
+        </form>
+    </div>
+
+<script>
+    document.getElementById('frmUsuarios').addEventListener('submit', function(event) {
+        event.preventDefault();
+
+        const nome = document.getElementById('nome').value;
+        const idade = document.getElementById('idade').value;
+        const email = document.getElementById('email').value;
+        const senha = document.getElementById('senha').value;
+
+        const url = "http://localhost:3000/registrar";
+
+        fetch(url, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "Accept": 'application/json'
+            },
+            body: JSON.stringify({ nome, idade, email, senha })
+        })
+        .then(res => {
+            if (!res.ok) {
+                alert("Erro ao se cadastrar");
+                throw new Error("Erro na requisição");
+            }
+            return res.json();
+        })
+        .then(data => {
+            alert("Sucesso no cadastro");
+        })
+        .catch(error => console.log(error));
+    });
+</script>
+
+</body>
+</html>

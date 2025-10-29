@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DevHub</title>
+    <style>
+      /* --- CSS incorporado --- */
+      body {
+        margin: 0;
+        font-family: "Segoe UI", sans-serif;
+        background-color: #f3f4f6;
+        color: #333;
+      }
+
+      .topbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: #fff;
+        padding: 15px 40px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        position: sticky;
+        top: 0;
+        z-index: 10;
+      }
+
+      .logo {
+        font-weight: bold;
+        font-size: 22px;
+      }
+
+      .topbar nav a {
+        text-decoration: none;
+        color: #555;
+        margin: 0 15px;
+        font-weight: 500;
+      }
+
+      .topbar nav a:hover {
+        color: #007bff;
+      }
+
+      .user-avatar {
+        border-radius: 50%;
+      }
+
+      .main-container {
+        display: grid;
+        grid-template-columns: 20% 55% 25%;
+        gap: 30px;
+        padding: 40px 60px;
+        max-width: 1400px;
+        margin: auto;
+      }
+
+      .sidebar {
+        background: #fff;
+        border-radius: 12px;
+        padding: 25px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+        height: fit-content;
+      }
+
+      .profile {
+        text-align: center;
+        margin-bottom: 25px;
+      }
+
+      .profile img {
+        border-radius: 50%;
+        margin-bottom: 10px;
+      }
+
+      .stats p {
+        margin: 8px 0;
+      }
+
+      .filters {
+        margin-top: 25px;
+      }
+
+      .filters h4 {
+        margin-bottom: 12px;
+        font-size: 16px;
+      }
+
+      .feed {
+        background: #fff;
+        border-radius: 12px;
+        padding: 30px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+      }
+
+      .feed .filters {
+        margin-bottom: 25px;
+        padding: 15px 20px;
+        background: #fafafa;
+        border-radius: 10px;
+        border: 1px solid #ddd;
+      }
+
+      .feed .filters label {
+        display: block;
+        margin: 6px 0;
+        cursor: pointer;
+      }
+
+      .feed .filters input {
+        margin-right: 8px;
+      }
+
+      #new-log-btn {
+        display: block;
+        background: #007bff;
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        padding: 12px 20px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s;
+        margin-bottom: 25px;
+      }
+
+      #new-log-btn:hover {
+        background: #0056b3;
+      }
+
+      .log {
+        background: #fafafa;
+        border-radius: 10px;
+        border: 1px solid #ddd;
+        padding: 25px;
+        margin-top: 30px;
+      }
+
+      .log-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .log-header img {
+        border-radius: 50%;
+        width: 50px;
+        height: 50px;
+        margin-right: 12px;
+      }
+
+      .log-info {
+        display: flex;
+        align-items: center;
+      }
+
+      .meta small {
+        color: #777;
+      }
+
+      .category {
+        background: #e0f2ff;
+        color: #007bff;
+        padding: 4px 10px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: bold;
+      }
+
+      .log h3 {
+        margin: 15px 0 10px;
+      }
+
+      .log-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-top: 20px;
+      }
+
+      .btn {
+        background: none;
+        border: none;
+        color: #555;
+        cursor: pointer;
+        font-size: 15px;
+        margin-right: 10px;
+        transition: 0.2s;
+      }
+
+      .btn:hover {
+        color: #007bff;
+      }
+
+      .comment-box {
+        display: flex;
+        margin-top: 12px;
+        gap: 10px;
+      }
+
+      .comment-box input {
+        flex: 1;
+        padding: 8px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+      }
+
+      .comments-section {
+        margin-top: 15px;
+      }
+
+      .comments-list p.comment {
+        background: #e9ecef;
+        padding: 8px 10px;
+        border-radius: 8px;
+        margin-bottom: 8px;
+      }
+
+      .rightbar {
+        background: #fff;
+        border-radius: 12px;
+        padding: 25px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+        height: fit-content;
+      }
+
+      .rightbar h4 {
+        margin-bottom: 12px;
+      }
+
+      .rightbar ul {
+        list-style: none;
+        padding: 0;
+        margin: 0 0 20px;
+      }
+
+      .rightbar li {
+        display: flex;
+        align-items: center;
+        margin: 12px 0;
+        gap: 10px;
+      }
+
+      .rightbar img {
+        border-radius: 50%;
+      }
+
+      @media (max-width: 1000px) {
+        .main-container {
+          grid-template-columns: 1fr;
+          padding: 20px;
+        }
+
+        .sidebar,
+        .rightbar {
+          order: 2;
+        }
+
+        .feed {
+          order: 1;
+        }
+      }
+
+      .feed .filters-options {
+        display: flex;
+        align-items: center;
+        gap: 25px;
+        flex-wrap: wrap;
+      }
+
+      .feed .filters-options label {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        cursor: pointer;
+        margin: 0;
+      }
+
+      .feed .filters-options input[type="checkbox"] {
+        margin: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="logo">DevHub</div>
+      <nav>
+        <a href="#">Dashboard</a>
+        <a href="#">Projetos</a>
+        <a href="#">Comunidade</a>
+        <a href="#">Recursos</a>
+      </nav>
+      <img src="../img/cult of the lamb.png" style="width: 60px;" alt="user" class="user-avatar" />
+    </header>
+
+    <main class="main-container">
+      <aside class="sidebar">
+        <div class="profile">
+          <img src="../img/dante.png" alt="avatar" style="width: 60px;"/>
+          <h3>Dante sparta</h3>
+          <p>Game Developer</p>
+        </div>
+
+        <div class="stats">
+          <p><b>Qtd. Logs:</b> 24</p>
+          <p><b>Total de Bugs:</b> 156</p>
+          <p><b>Horas Trabalhadas:</b> 340h</p>
+        </div>
+      </aside>
+
+      <section class="feed">
+        <div class="filters">
+          <h4>Filtros</h4>
+          <div class="filters-options">
+            <label><input type="checkbox" class="filter" value="Programação" checked /> Programação</label>
+            <label><input type="checkbox" class="filter" value="Arte 3D" checked /> Arte 3D/2D</label>
+            <label><input type="checkbox" class="filter" value="Sound Design" checked /> Sound Design</label>
+          </div>
+        </div>
+
+        <button id="new-log-btn">+ Criar Novo Log</button>
+
+        <div id="logs-container"></div>
+      </section>
+
+      <aside class="rightbar">
+        <h4>Atividade Recente</h4>
+        <ul id="activity"></ul>
+
+        <h4>Desenvolvedores em Destaque</h4>
+        <ul>
+          <li><img src="https://i.pravatar.cc/30?img=6" /> este wey</li>
+          <li><img src="https://i.pravatar.cc/30?img=5" /> me vale verg</li>
+        </ul>
+      </aside>
+    </main>
+
+    <script>
+      const logs = [
+        {
+          nome: "esquisofrenico",
+          avatar: "https://i.pravatar.cc/60?img=8",
+          categoria: "Programação",
+          tempo: "2 horas atrás",
+          titulo: "Sistema de Inventário Implementado",
+          descricao:
+            "Finalizei a implementação do sistema de inventário do jogo. Agora os jogadores podem coletar, organizar e usar itens de forma intuitiva.",
+          horas: 8,
+          linhas: 245,
+          bugs: 12,
+          curtidas: 24,
+          comentarios: [
+            "Excelente implementação, parabéns!",
+            "Testei e está funcionando perfeitamente!"
+          ],
+        },
+        {
+          nome: "federico",
+          avatar: "https://i.pravatar.cc/60?img=10",
+          categoria: "Arte 3D",
+          tempo: "5 horas atrás",
+          titulo: "Modelagem de Personagens Concluída",
+          descricao:
+            "Terminei a modelagem dos personagens principais. Agora partindo para as animações e rigging.",
+          horas: 12,
+          linhas: 0,
+          bugs: 3,
+          curtidas: 19,
+          comentarios: [
+            "Ficou muito bom!",
+            "As proporções estão ótimas!"
+          ],
+        },
+      ];
+
+      window.onload = () => {
+        const container = document.getElementById("logs-container");
+        const activity = document.getElementById("activity");
+        const filters = document.querySelectorAll(".filter");
+
+        function renderLogs() {
+          container.innerHTML = "";
+          const ativos = Array.from(filters)
+            .filter((f) => f.checked)
+            .map((f) => f.value);
+
+          logs
+            .filter((log) => ativos.includes(log.categoria))
+            .forEach((log) => {
+              const div = document.createElement("div");
+              div.className = "log";
+
+              div.innerHTML = `
+                <div class="log-header">
+                  <div class="log-info">
+                    <img src="${log.avatar}" alt="avatar">
+                    <div class="meta">
+                      <b>${log.nome}</b><br>
+                      <small>${log.tempo}</small>
+                    </div>
+                  </div>
+                  <span class="category">${log.categoria}</span>
+                </div>
+
+                <h3>${log.titulo}</h3>
+                <p>${log.descricao}</p>
+                <p>⏱️ ${log.horas}h • 💻 ${log.linhas} linhas • 🐞 ${log.bugs} bugs corrigidos</p>
+
+                <div class="log-footer">
+                  <div>
+                    <button class="btn like-btn">👍 ${log.curtidas}</button>
+                    <button class="btn comment-btn">💬 ${log.comentarios.length}</button>
+                  </div>
+                </div>
+
+                <div class="comments-section" style="display:none;">
+                  <div class="comments-list">
+                    ${log.comentarios.map(c => `<p class="comment">💬 ${c}</p>`).join("")}
+                  </div>
+                  <div class="comment-box">
+                    <input type="text" placeholder="Escreva um comentário...">
+                    <button class="btn send-comment">Enviar</button>
+                  </div>
+                </div>
+              `;
+
+              container.appendChild(div);
+
+              // Interações
+              const likeBtn = div.querySelector(".like-btn");
+              const commentBtn = div.querySelector(".comment-btn");
+              const commentsSection = div.querySelector(".comments-section");
+              const sendBtn = div.querySelector(".send-comment");
+              const input = div.querySelector("input");
+              const commentsList = div.querySelector(".comments-list");
+
+              likeBtn.addEventListener("click", () => {
+                log.curtidas++;
+                likeBtn.innerHTML = `👍 ${log.curtidas}`;
+              });
+
+              commentBtn.addEventListener("click", () => {
+                commentsSection.style.display =
+                  commentsSection.style.display === "none" ? "block" : "none";
+              });
+
+              sendBtn.addEventListener("click", () => {
+                const text = input.value.trim();
+                if (text !== "") {
+                  log.comentarios.push(text);
+
+                  const p = document.createElement("p");
+                  p.className = "comment";
+                  p.innerText = `💬 ${text}`;
+                  commentsList.appendChild(p);
+
+                  commentBtn.innerHTML = `💬 ${log.comentarios.length}`;
+                  input.value = "";
+                }
+              });
+            });
+        }
+
+        renderLogs();
+
+        filters.forEach((f) => f.addEventListener("change", renderLogs));
+
+        logs.forEach((log) => {
+          const li = document.createElement("li");
+          li.innerHTML = `<img src="${log.avatar}" width="30"> ${log.nome} criou um novo log`;
+          activity.appendChild(li);
+        });
+
+        // Botão para criar novo log
+        document.getElementById("new-log-btn").addEventListener("click", () => {
+          const nome = prompt("Nome do desenvolvedor:");
+          if (!nome) return alert("Nome é obrigatório.");
+
+          const categoria = prompt("Categoria (Programação, Arte 3D, Sound Design):");
+          if (!categoria || !["Programação", "Arte 3D", "Sound Design"].includes(categoria)) return alert("Categoria inválida.");
+
+          const titulo = prompt("Título do log:");
+          if (!titulo) return alert("Título é obrigatório.");
+
+          const descricao = prompt("Descrição do log:");
+          if (!descricao) return alert("Descrição é obrigatória.");
+
+          const horas = parseInt(prompt("Horas trabalhadas (número):"));
+          if (isNaN(horas) || horas < 0) return alert("Horas inválidas.");
+
+          const linhas = parseInt(prompt("Linhas de código (número):"));
+          if (isNaN(linhas) || linhas < 0) return alert("Linhas inválidas.");
+
+          const bugs = parseInt(prompt("Bugs corrigidos (número):"));
+          if (isNaN(bugs) || bugs < 0) return alert("Bugs inválidos.");
+
+          // Adiciona novo log
+          const novoLog = {
+            nome,
+            avatar: `https://i.pravatar.cc/60?u=${nome}`, // avatar gerado pela URL
+            categoria,
+            tempo: "Agora",
+            titulo,
+            descricao,
+            horas,
+            linhas,
+            bugs,
+            curtidas: 0,
+            comentarios: [],
+          };
+
+          logs.unshift(novoLog); // adiciona no início
+          renderLogs();
+
+          // Atualiza atividade
+          const li = document.createElement("li");
+          li.innerHTML = `<img src="${novoLog.avatar}" width="30"> ${novoLog.nome} criou um novo log`;
+          activity.insertBefore(li, activity.firstChild);
+        });
+      };
+    </script>
+  </body>
+</html>
