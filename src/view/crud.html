@@ -105,21 +105,18 @@
       }
     });
 
-    // 🔹 Deletar usuário
     async function deletarUsuario(id) {
       if (!confirm("Deseja realmente excluir este usuário?")) return;
 
-      await fetch(`${API_URL}/${id}`, { method: "DELETE" });
+      await fetch(`${API_URL} ${id}`, { method: "DELETE" });
       carregarUsuarios();
     }
 
-    // 🔹 Dar like
     async function darLike(id) {
-      await fetch(`${API_URL}/${id}/like`, { method: "POST" });
+      await fetch(`${API_URL}${id} like`, { method: "POST" });
       carregarUsuarios();
     }
 
-    // Carrega na inicialização
     carregarUsuarios();
   </script>
 

@@ -19,9 +19,6 @@
                   <thead>
                     <tr>
                       <th>ID</th>
-                      <th>Categoria</th>
-                      <th>Horas Trabalhadas</th>
-                      <th>Linhas de Código</th>
                       <th>Bugs Corrigidos</th>
                     </tr>
                   </thead>
@@ -39,13 +36,6 @@
             <ul class="pagination justify-content-center">
                 <li class="page-item disabled">
                     <a class="page-link">Previous</a>
-                </li>
-                <li class="page-item"><a class="page-link" href="#">1</a></li>
-                <li class="page-item"><a class="page-link" href="#">2</a></li>
-                <li class="page-item"><a class="page-link" href="#">3</a></li>
-                <li class="page-item">
-                    <a class="page-link" href="#">Next</a>
-                </li>
             </ul>
         </nav>
 
@@ -68,9 +58,6 @@
                         const linha = document.createElement('tr');
                         linha.innerHTML = `
                         <td>${lgs.id}</td>
-                        <td>${lgs.categoria}</td>
-                        <td>${lgs.horas_trabalhadas}</td>
-                        <td>${lgs.linhas_codigo}</td>
                         <td>${lgs.bugs_corrigidos}</td>
                     `;
                         TabelaCorpo.appendChild(linha);

@@ -336,48 +336,6 @@ app.post("/usuarios", async (req, res) => {
   }
 });
 
-// Ler todos os usuários
-app.get("/usuarios", async (req, res) => {
-  const usuarios = await User.find();
-  res.json(usuarios);
-});
-
-// Atualizar usuário
-app.put("/usuarios/:id", async (req, res) => {
-  try {
-    const usuario = await User.findByIdAndUpdate(req.params.id, req.body, {
-      new: true,
-    });
-    res.json(usuario);
-  } catch (err) {
-    res.status(400).json({ erro: err.message });
-  }
-});
-
-// Deletar usuário
-app.delete("/usuarios/:id", async (req, res) => {
-  try {
-    await User.findByIdAndDelete(req.params.id);
-    res.json({ mensagem: "Usuário deletado com sucesso!" });
-  } catch (err) {
-    res.status(400).json({ erro: err.message });
-  }
-});
-
-// Dar like em um usuário
-app.post("/usuarios/:id/like", async (req, res) => {
-  try {
-    const usuario = await User.findById(req.params.id);
-    if (!usuario) return res.status(404).json({ erro: "Usuário não encontrado" });
-
-    usuario.likes += 1;
-    await usuario.save();
-
-    res.json({ mensagem: "Like adicionado!", usuario });
-  } catch (err) {
-    res.status(400).json({ erro: err.message });
-  }
-});
 
 app.listen(3000, () => {
   console.log(`Servidor rodando na porta: 3000`);
