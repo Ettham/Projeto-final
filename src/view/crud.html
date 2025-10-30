@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gerenciamento de Usuários</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    body { background: #f8f9fa; }
+    .container { margin-top: 40px; max-width: 800px; }
+    .card { box-shadow: 0px 2px 6px rgba(0,0,0,0.1); }
+    .btn-like { background-color: #28a745; color: white; }
+    .btn-like:hover { background-color: #218838; }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2 class="text-center mb-4">👤 Gerenciamento de Usuários</h2>
+
+    <!-- Formulário de novo usuário -->
+    <div class="card mb-4">
+      <div class="card-body">
+        <h5 class="card-title">Cadastrar Novo Usuário</h5>
+        <form id="formUsuario">
+          <div class="mb-3">
+            <label for="nome" class="form-label">Nome:</label>
+            <input type="text" id="nome" class="form-control" required>
+          </div>
+          <div class="mb-3">
+            <label for="email" class="form-label">Email:</label>
+            <input type="email" id="email" class="form-control" required>
+          </div>
+          <button type="submit" class="btn btn-primary">Cadastrar</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Lista de usuários -->
+    <div class="card">
+      <div class="card-body">
+        <h5 class="card-title">Usuários Cadastrados</h5>
+        <table class="table table-striped">
+          <thead>
+            <tr>
+              <th>Nome</th>
+              <th>Email</th>
+              <th>Likes</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody id="listaUsuarios"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const API_URL = "http://localhost:3000/usuarios";
+    const listaUsuarios = document.getElementById("listaUsuarios");
+    const formUsuario = document.getElementById("formUsuario");
+
+    // 🔹 Buscar todos os usuários
+    async function carregarUsuarios() {
+      const res = await fetch(API_URL);
+      const usuarios = await res.json();
+
+      listaUsuarios.innerHTML = "";
+
+      usuarios.forEach(u => {
+        const linha = document.createElement("tr");
+        linha.innerHTML = `
+          <td>${u.nome}</td>
+          <td>${u.email}</td>
+          <td>${u.likes}</td>
+          <td>
+            <button class="btn btn-like btn-sm me-2" onclick="darLike('${u._id}')">👍 Like</button>
+            <button class="btn btn-danger btn-sm" onclick="deletarUsuario('${u._id}')">🗑️ Deletar</button>
+          </td>
+        `;
+        listaUsuarios.appendChild(linha);
+      });
+    }
+
+    // 🔹 Cadastrar novo usuário
+    formUsuario.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const nome = document.getElementById("nome").value;
+      const email = document.getElementById("email").value;
+
+      const res = await fetch(API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ nome, email })
+      });
+
+      if (res.ok) {
+        formUsuario.reset();
+        carregarUsuarios();
+      } else {
+        alert("Erro ao cadastrar usuário");
+      }
+    });
+
+    // 🔹 Deletar usuário
+    async function deletarUsuario(id) {
+      if (!confirm("Deseja realmente excluir este usuário?")) return;
+
+      await fetch(`${API_URL}/${id}`, { method: "DELETE" });
+      carregarUsuarios();
+    }
+
+    // 🔹 Dar like
+    async function darLike(id) {
+      await fetch(`${API_URL}/${id}/like`, { method: "POST" });
+      carregarUsuarios();
+    }
+
+    // Carrega na inicialização
+    carregarUsuarios();
+  </script>
+
+</body>
+</html>

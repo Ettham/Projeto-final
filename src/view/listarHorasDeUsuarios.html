@@ -21,20 +21,16 @@
         </tbody>
     </table>
     <script>
-        const url = 'http://localhost:3000/logs/horas_trabalhadas/:id';
-
+        const url = 'http://localhost:3000/logs';
         const TabelaCorpo = document.querySelector('tbody');
 
         async function buscarLogs() {
             try {
                 const response = await fetch(url);
-                if (!response.ok) {
-                    throw new Error(`Erro na requisição: ${response.status}`);
-                }
+                if (!response.ok) throw new Error(`Erro na requisição: ${response.status}`);
                 const logs = await response.json();
 
                 TabelaCorpo.innerHTML = '';
-
                 logs.forEach(lgs => {
                     const linha = document.createElement('tr');
                     linha.innerHTML = `
@@ -42,13 +38,13 @@
                     `;
                     TabelaCorpo.appendChild(linha);
                 });
-
             } catch (error) {
-                console.log('Falha ao buscar os logs:', error);
+                console.error('Falha ao buscar os logs:', error);
                 TabelaCorpo.innerHTML = `<tr><td colspan="5">Erro ao carregar os dados.</td></tr>`;
             }
         }
-        buscarLogs()
+
+        buscarLogs();
 </script>
 </body>
 

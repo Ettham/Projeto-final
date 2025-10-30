@@ -286,7 +286,7 @@
       <nav>
         <a href="#">Dashboard</a>
         <a href="#">Projetos</a>
-        <a href="#">Comunidade</a>
+        <a href="listarUsuarios.html">Comunidade</a>
         <a href="#">Recursos</a>
       </nav>
       <img src="../img/cult of the lamb.png" style="width: 60px;" alt="user" class="user-avatar" />
@@ -301,9 +301,9 @@
         </div>
 
         <div class="stats">
-          <p><b>Qtd. Logs:</b> 24</p>
-          <p><b>Total de Bugs:</b> 156</p>
-          <p><b>Horas Trabalhadas:</b> 340h</p>
+          <p><b>Qtd. Logs:</b>50</p>
+          <p><b>Total de Bugs:</b>1550</p>
+          <p><b>Horas Trabalhadas:</b>12410h</p>
         </div>
       </aside>
 
@@ -317,7 +317,9 @@
           </div>
         </div>
 
-        <button id="new-log-btn">+ Criar Novo Log</button>
+        <button type="submit" class="btn btn-primary">
+        <a href="cadastro.html" class="text-white text-decoration-none">+ criar novo log</a>
+        </button>
 
         <div id="logs-container"></div>
       </section>
@@ -328,8 +330,8 @@
 
         <h4>Desenvolvedores em Destaque</h4>
         <ul>
-          <li><img src="https://i.pravatar.cc/30?img=6" /> este wey</li>
-          <li><img src="https://i.pravatar.cc/30?img=5" /> me vale verg</li>
+          <li><img src="../img/vergil.png" style="width: 30px;" /> este wey</li>
+          <li><img src="../img/scorpion.png" style="width: 40px;" /> me vale verg</li>
         </ul>
       </aside>
     </main>
@@ -338,7 +340,7 @@
       const logs = [
         {
           nome: "esquisofrenico",
-          avatar: "https://i.pravatar.cc/60?img=8",
+          avatar: "../img/master chief.png",
           categoria: "Programação",
           tempo: "2 horas atrás",
           titulo: "Sistema de Inventário Implementado",
@@ -355,7 +357,7 @@
         },
         {
           nome: "federico",
-          avatar: "https://i.pravatar.cc/60?img=10",
+          avatar: "../img/hornet.png",
           categoria: "Arte 3D",
           tempo: "5 horas atrás",
           titulo: "Modelagem de Personagens Concluída",

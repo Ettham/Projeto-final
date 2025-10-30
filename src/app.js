@@ -25,7 +25,7 @@ app.get("/usuarios", async (req, res) => {
 app.get("/usuarios/:id", async (req, res) => {
   const { id } = req.params;
   const [results] = await pool.query(
-    "SELECT * FROM usuario WHERE idusuario=?",
+    "SELECT * FROM usuario WHERE id=?",
     id
   );
   res.send(results);
@@ -40,7 +40,7 @@ app.post("/usuarios", async (req, res) => {
     );
 
     const [usuarioCriado] = await pool.query(
-      "Select * from usuario WHERE idusuario=?",
+      "Select * from usuario WHERE id=?",
       results.insertId
     );
 
@@ -54,7 +54,7 @@ app.delete("/usuarios/:id", async (req, res) => {
   try {
     const { id } = req.params;
     const [results] = await pool.query(
-      "DELETE FROM usuario WHERE idusuario=?",
+      "DELETE FROM usuario WHERE id=?",
       id
     );
     res.status(200).send("Usuário deletado!", results);
@@ -68,7 +68,7 @@ app.put("/usuarios/:id", async (req, res) => {
     const { id } = req.params;
     const { body } = req;
     const [results] = await pool.query(
-      "UPDATE usuario SET `nome` = ?, `idade` = ? WHERE idusuario = ?; ",
+      "UPDATE usuario SET `nome` = ?, `idade` = ? WHERE id = ?; ",
       [body.nome, body.idade, id]
     );
     res.status(200).send("Usuario atualizado", results);
@@ -87,7 +87,7 @@ app.post("/registrar", async (req, res) => {
     );
 
     const [usuarioCriado] = await pool.query(
-      "Select * from usuario WHERE idusuario=?",
+      "Select * from usuario WHERE id=?",
       results.insertId
     );
 
@@ -101,9 +101,8 @@ app.post("/registrar", async (req, res) => {
 app.post("/login", async (req, res) => {
   try {
     const { body } = req;
-
     const [usuario] = await pool.query(
-      "Select * from usuario WHERE email=? and senha=?",
+      "SELECT * FROM usuario WHERE email=? and senha=?",
       [body.email, body.senha]
     );
 
@@ -124,7 +123,7 @@ app.post("/login", async (req, res) => {
 app.get("/logs", async (req, res) => {
   const { query } = req;
   const pagina = Math.max(0, (Number(query.pagina) || 1) - 1);
-  const quantidade = Math.max(1, Number(query.quantidade) || 100);
+  const quantidade = Math.max(1, Number(query.quantidade) || 9999);
   const offset = pagina * quantidade;
 
   try {
@@ -325,6 +324,58 @@ app.delete("/likes", async (req, res) => {
     res.status(200).send("like deletado!", results);
   } catch (error) {
     console.log(error);
+  }
+});
+
+app.post("/usuarios", async (req, res) => {
+  try {
+    const novoUsuario = await User.create(req.body);
+    res.status(201).json(novoUsuario);
+  } catch (err) {
+    res.status(400).json({ erro: err.message });
+  }
+});
+
+// Ler todos os usuários
+app.get("/usuarios", async (req, res) => {
+  const usuarios = await User.find();
+  res.json(usuarios);
+});
+
+// Atualizar usuário
+app.put("/usuarios/:id", async (req, res) => {
+  try {
+    const usuario = await User.findByIdAndUpdate(req.params.id, req.body, {
+      new: true,
+    });
+    res.json(usuario);
+  } catch (err) {
+    res.status(400).json({ erro: err.message });
+  }
+});
+
+// Deletar usuário
+app.delete("/usuarios/:id", async (req, res) => {
+  try {
+    await User.findByIdAndDelete(req.params.id);
+    res.json({ mensagem: "Usuário deletado com sucesso!" });
+  } catch (err) {
+    res.status(400).json({ erro: err.message });
+  }
+});
+
+// Dar like em um usuário
+app.post("/usuarios/:id/like", async (req, res) => {
+  try {
+    const usuario = await User.findById(req.params.id);
+    if (!usuario) return res.status(404).json({ erro: "Usuário não encontrado" });
+
+    usuario.likes += 1;
+    await usuario.save();
+
+    res.json({ mensagem: "Like adicionado!", usuario });
+  } catch (err) {
+    res.status(400).json({ erro: err.message });
   }
 });
 
